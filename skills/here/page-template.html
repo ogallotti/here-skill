@@ -6,8 +6,20 @@ Rules:
 - Keep every section, in this order. A section with nothing in the window shows one .empty line ("Nothing in the window.").
 - Translate every label into the owner's language.
 - Needs you comes first. It and the chat list are one list: same items, same numbers, same order. No other list on the page is numbered; options inside an item use letters.
-- Every item ends with its .src: commit sha, PR or issue link, or thread link.
-- Item text: one line on the effect for the owner. Technical detail goes in .detail.
+- Every item ends with its .src: commit sha, PR or issue link, or thread link. The .src is for checking only.
+- Item text: one line on the effect for the owner, in plain words. Technical detail goes in .detail.
+- Every item must make sense with all links, codes and thread titles removed: the owner does not go looking for
+  where something was said, what they already read, or a link they kept. Never write "as discussed", "as in the last
+  report" or "item 3 from before"; say it again in full.
+- A Needs you card has, in order: .t (title in plain words), .ctx (context: what it is, how it got here, where it stands,
+  2 to 4 sentences), .ask-q (the exact question or action), .meta (blocked since, cost of waiting), .mat (the material the
+  answer depends on, inline: figures, names, the quoted text, what was done and what approving means, the exact link and
+  steps for an action), .opts (each option with its consequence), .rec, .src.
+- Every Needs you card is interactive: radio options (.pick) plus a comment box (.note), with data-n set to the item
+  number. The .opt values are the letters (a, b...) or ok / later; every card also gets a "Decide later" radio. The
+  answer bar (#answer) after the last card builds the owner's reply live ("1 b: comment") and has a Copy button, and
+  the owner pastes it into the chat. Keep the script at the end of the page; only change the cards.
+- Decided-on-your-behalf items say what was at stake, what was decided, why it could not wait and the exact way to undo it.
 - Chips: .k-dec Decision, .k-apr Approval, .k-act Owner-only action, .k-op Opinion.
   Undo cost: .undo-easy, .undo-medium, .undo-hard. Unverified items: .unverified.
 - The timeline shows one column per day of the window (skip it for windows under 3 days).
@@ -63,7 +75,19 @@ Rules:
   .num { width: 26px; height: 26px; border-radius: 50%; background: var(--warn); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
   .t { font-weight: 600; }
   .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--muted); margin: 4px 0 6px; }
+  .ctx { font-size: 13px; margin: 4px 0 6px; }
+  .ask-q { font-weight: 600; font-size: 13.5px; margin: 6px 0 4px; }
+  .mat { background: var(--bg); border: 1px solid var(--line); border-radius: calc(var(--r) - 2px); padding: 6px 10px; font-size: 12.5px; margin: 4px 0 6px; }
+  .mat q { display: block; color: var(--muted); font-style: italic; quotes: none; margin: 2px 0; }
   .opts { margin: 4px 0 6px 18px; padding: 0; font-size: 13px; }
+  .pick { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; font-size: 13px; cursor: pointer; }
+  .pick input { margin-top: 3px; }
+  .pick small { display: block; color: var(--muted); font-size: 12.5px; }
+  .note { width: 100%; box-sizing: border-box; min-height: 40px; margin-top: 6px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: calc(var(--r) - 2px); padding: 6px 8px; font: inherit; font-size: 13px; resize: vertical; }
+  .answer { background: var(--card-bg); border: 1px solid var(--link); border-radius: var(--r); padding: 10px 12px; margin: 10px 0; }
+  .answer pre { white-space: pre-wrap; margin: 6px 0 8px; font: 12.5px var(--font-mono, ui-monospace, Menlo, monospace); min-height: 18px; }
+  .answer button { background: var(--link); color: var(--bg); border: 0; border-radius: 6px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  .answer .st { font-size: 12.5px; color: var(--muted); margin-left: 8px; }
   .rec { background: var(--rec-bg); border-radius: calc(var(--r) - 2px); padding: 6px 10px; font-size: 13px; }
   .rec b { color: var(--link); }
   .chip { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); margin-right: 6px; vertical-align: 1px; white-space: nowrap; }
@@ -104,31 +128,49 @@ Rules:
 
 <h2>Needs you <span class="n">· 3</span></h2>
 
-<div class="ask">
+<div class="ask" data-n="1">
   <div class="num">1</div>
   <div>
     <div><span class="chip k-dec">Decision</span><span class="t">Price of the subscription club's annual plan</span></div>
-    <div class="meta"><span>Blocked since Oct 30</span><span>Waiting costs: the checkout page can't go live</span></div>
-    <ol class="opts" type="a"><li>$199 upfront, no installments</li><li>12 × $19</li></ol>
-    <div class="rec"><b>I recommend b:</b> it's the format the current campaign already advertises.</div>
+    <div class="ctx">The club is the monthly box we are launching on Nov 10. The checkout agent finished the page, but the annual plan has no price yet: marketing wrote two versions of the offer and the agents could not choose between them, because it is a revenue decision. The ad campaign that starts Nov 6 already says "annual plan available".</div>
+    <div class="ask-q">Which annual price do we launch with?</div>
+    <div class="meta"><span>Blocked since Oct 30</span><span>Waiting costs: the checkout page can't go live, and the Nov 6 ads would point to nothing</span></div>
+    <div class="mat">Today's monthly plan: $19. Marketing's note: <q>The 12 × $19 version matches the "pay it your way" campaign line; the $199 version needs a new ad creative.</q> Last year's annual plan sold 62% as installments.</div>
+    <label class="pick"><input type="radio" name="q1" value="a"><span>a) $199 upfront, no installments<small>$29 less than 12 × $19 for the customer, cash arrives at once, needs a new ad creative (about 3 days).</small></span></label>
+    <label class="pick"><input type="radio" name="q1" value="b"><span>b) 12 × $19<small>$228 over the year, same as the ads already promise, no new creative.</small></span></label>
+    <label class="pick"><input type="radio" name="q1" value="later"><span>Decide later</span></label>
+    <textarea class="note" placeholder="Comment (optional)"></textarea>
+    <div class="rec"><b>I recommend b:</b> it matches what the current campaign already advertises and needs no new work.</div>
     <div class="src"><a href="#">AUR-171</a> · <a href="#">thread: checkout</a></div>
   </div>
 </div>
 
-<div class="ask">
+<div class="ask" data-n="2">
   <div class="num">2</div>
   <div>
-    <div><span class="chip k-act">Owner-only action</span><span class="t">2FA code to reconnect the ads account</span></div>
-    <div class="meta"><span>Blocked since Nov 2</span><span>Waiting costs: ad reports are stalled</span></div>
-    <div class="rec"><b>2 min:</b> open the ads dashboard → Security → approve the new login.</div>
+    <div><span class="chip k-act">Owner-only action</span><span class="t">Approve the new login to the ads account</span></div>
+    <div class="ctx">The ads reports agent lost access to the company's ads account on Nov 2, when the platform asked for a fresh security approval. Only the account owner can give it, and it needs the code sent to their phone.</div>
+    <div class="ask-q">Approve the pending login in the ads account's security page.</div>
+    <div class="meta"><span>Blocked since Nov 2</span><span>Waiting costs: no ad reports since Nov 2; spend is running unmonitored</span></div>
+    <div class="mat">Open https://ads.example.com/security, find "Pending login: Aurora reports agent", press Approve and type the code from your phone. About 2 minutes.</div>
+    <label class="pick"><input type="radio" name="q2" value="ok"><span>Done</span></label>
+    <label class="pick"><input type="radio" name="q2" value="later"><span>Later</span></label>
+    <textarea class="note" placeholder="Comment (optional)"></textarea>
+    <div class="rec"><b>2 min:</b> do it as soon as you can; I will confirm the reports are back.</div>
     <div class="src"><a href="#">thread: reports</a></div>
   </div>
+</div>
+
+<div class="answer" id="answer">
+  <b>Your answer</b> <span class="detail">built from the buttons and comments above; copy it and paste it in the chat</span>
+  <pre id="answer-text">(nothing selected yet)</pre>
+  <button type="button" id="answer-copy">Copy</button><span class="st" id="answer-st"></span>
 </div>
 
 <h2>Decided on your behalf <span class="n">· 2</span></h2>
 <ul class="list">
   <li><i class="dot warn"></i><div><span class="chip undo-easy">undo: easy</span>App releases now ship at 04:00, outside customer hours
-    <div class="detail">Coordinator thread; the night window was already booked, so it couldn't wait. To undo: change the schedule.</div>
+    <div class="detail">At stake: a release at 15:00 on Nov 1 had broken checkout for 12 minutes. Decided by the coordinator thread: move releases to 04:00, when almost no one buys. It could not wait because the next release was due that afternoon. To undo: change the release time in the schedule back to 15:00.</div>
     <span class="src"><a href="#">a1b2c3d</a></span></div></li>
 </ul>
 
@@ -177,6 +219,35 @@ Rules:
 <ul class="list">
   <li><i class="dot"></i><div>Daily infrastructure check, every day at 09:30<span class="src">scheduled</span></div></li>
 </ul>
+
+<script>
+(function () {
+  var cards = document.querySelectorAll('.ask[data-n]');
+  var out = document.getElementById('answer-text'), st = document.getElementById('answer-st');
+  function build() {
+    var lines = [];
+    cards.forEach(function (c) {
+      var r = c.querySelector('input[type=radio]:checked'), n = c.querySelector('.note').value.trim();
+      if (r || n) lines.push(c.dataset.n + ' ' + (r ? r.value : '-') + (n ? ': ' + n : ''));
+    });
+    var t = lines.join('\n');
+    out.textContent = t || '(nothing selected yet)';
+    return t;
+  }
+  cards.forEach(function (c) { c.addEventListener('input', build); c.addEventListener('change', build); });
+  document.getElementById('answer-copy').onclick = function () {
+    var t = build();
+    if (!t) { st.textContent = 'Nothing selected.'; return; }
+    function done(ok) { st.textContent = ok ? 'Copied. Paste it in the chat.' : 'Could not copy: select the text above and copy it.'; }
+    function fallback() {
+      try { var r = document.createRange(); r.selectNodeContents(out); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done(document.execCommand('copy')); }
+      catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, fallback);
+    else fallback();
+  };
+})();
+</script>
 
 </body>
 </html>
